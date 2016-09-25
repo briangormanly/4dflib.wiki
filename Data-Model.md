@@ -6,6 +6,9 @@ Lets break up the name, because there are 2 functions served by CommonState:
 There are 9 properties that children of CommonState will inherit:
 ![CommonState Properties](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/CommonState-properties.png)
 
+These 9 properties are persisted as fields in every database table that 4DFLib manages.  The library automatically creates and manages a table for each model class that extends CommonState and that is passed in the List<Class> to FdfServices.initializeFdfDataModel(List<Class> passedClasses) see: [FdfServices](../blob/master/src/main/java/com/fdflib/service/FdfServices.java) Classes that are added to the initialization array and extend CommonState will be referred to as "4DFLib model classes".
+
+Here is a bit more detail on each and what it's purpose is:
 ```
     public long rid;    // rowId, every state will have unique one, primary key for all entities
     public long id;     // entity / record id, each entity will have a unique id, which may have multiple rowIds
@@ -17,8 +20,6 @@ There are 9 properties that children of CommonState will inherit:
     public long esid;   // edit system id
     public long tid;    // tenant id
 ```
-Here is a bit more detail on each:
-
 <strong>rid: Row ID</strong> -> This is the classic auto-incrementing primary key for the row, it is actually not necessary, as the combination of id and other fields above is still a unique composite key. But I think for the sake of discussion here it is worth using the rid.
 
 <strong>id: ID</strong> -> This is the actual numerical identifier for the entity, this is what will be used as a foreign key to represent the entity and will be the same in every row related to the same entity (the rid will be unique). Having rid and id fields in every table will likely prove to a be a huge advantage when you are migrating data from one system to another and want to maintain original id/key values for your data.
@@ -37,8 +38,11 @@ Here is a bit more detail on each:
 
 <strong>tid: Tenant ID</strong> -> Allows 4DFLib to support multi-tenancy natively.  If your system does not have a multi-tenancy requirement, you can simply ignore this field and the overloaded methods we will discuss later in the Services to support saving and querying data by tenant.  
 
+In addition to these 9 inherited properties, 4DFLib will automatically create columns in the database for any public properties that are not marked with a @FdfIgonre annotation in your 4DFLib model classes.  More on the [FdfIgnore](../blob/master/src/main/java/com/fdflib/annotation/FdfIgnore.java) annotation later.
+
 ### User table example:
-Here is a simple example of how these properties are persisted in a normal database table.  
+Here is a simple example of how these properties are persisted in a normal database table.  We will use a 4DFLib model class called User to illustrate how it all works.  Note that we are working with SQL queries in the following examples only to show how the data is persisted by the library so you can see how everything works.  You will not need to write SQL queries in your application.
+  
 ![User Exapmle extending CommonState](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/CommonState-example-data.png)
 
 Here are some examples of how you would directly query the data in a 4DFLib database directly.  Note that 4DFLib manages it's own ORM layer and you can use / extend [FdfCommonServices](../blob/master/src/main/java/com/fdflib/service/impl/FdfCommonServices.java) to interact with data from your application, see [WhereStatement](../blob/master/src/main/java/com/fdflib/model/util/WhereStatement.java) for more details on building custom ORM interactions.
