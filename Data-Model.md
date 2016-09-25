@@ -68,7 +68,7 @@ Now let us say that you want to see the state of all entities at a specific time
 
 Giving the following result set:
 
-![Result 3](../blob/master/src/main/resources/documentation/images/example-3.png)
+![Result 3](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/example-3.png)
 
 There you have it, a quick and simple way to see how everything "was" at the time given. This is barely scratching the surface of course of the possibilities here and I am giving example SQL statements for illustration purposes only, as you will see in the next parts working our way up the layers, these queries are already available to all data Entities.
 
