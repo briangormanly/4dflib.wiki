@@ -24,25 +24,6 @@ implement your own database see:
 
 `We welcome pull requests with new database implementations.  4DFLib can support connecting to both relational and NoSQL persistence.`
 
-<h2>1. License</h2>
-
-Distributed under the LGPL License (http://www.gnu.org/licenses/lgpl-3.0.en.html)
-Please see license.txt for details.
-
-    4DFLib is free software: you can redistribute it and/or modify
-    it under the terms of the GNU Lesser General Public License as
-    published by the Free Software Foundation, either version 3 of
-    the License or (at your option) any later version.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <http://www.gnu.org/licenses/>.
-
-
 <h2>2. Logging</h2>
 
 4DFLib using SLF4J for logging for Logging Facade.  You can plug in your
