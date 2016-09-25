@@ -43,6 +43,35 @@ Here is a simple example of how these properties are persisted in a normal datab
 
 Note
 
+If we wanted to query only current records:
+
+select * from users where cf=1 and df=0; /* Note df=0 to ensure no deleted rows are returned */
+
+rid	id	cf	df	arsd	   ared	        euid	esid	tid	FirstName	lastName	middleInitial
+2	2	1	0	2015-03-04 13:34:03	null	1	1	1	Henry	The Eighth	null
+3	3	1	0	2015-03-08 09:04:22	null	1	2	1	Kenneth	Thompson	null
+8	5	1	0	2015-03-22 09:28:21	null	2	1	1	Happy	Gilmore	Slapshot
+9	4	1	0	2015-03-22 16:22:02	null	2	1	1	Donald	Duck	Quack
+11	1	1	0	2015-03-23 10:22:11	null	1	1	1	Brian	Gormanly	Edward
+
+And to get all the records for a particular user (in this case Donald Duck) throughout time we can query, this will show us all of the history for the Donald duck user
+
+select * from users where id=4 and df=0;
+
+P2-S5
+
+Now let us say that you want to see the state of all entities at a specific time, lets say that time is 03/21/2015 15:33:50.
+
+select * from users where (‘2015-03-21 15:33:50’ between arsd and ared or (arsd < ‘2015-03-21 15:33:50’ and ared is null)) and df=0;
+
+Giving the following result set:
+
+P2-S6
+
+There you have it, a quick and simple way to see how everything “was” at the time given. This is barely scratching the surface of course of the possibilities here and I am giving example SQL statements for illustration purposes only, as you will see in the next parts working our way up the layers, these queries are already available to all data Entities.
+
+
+
 
 ## State:
 
