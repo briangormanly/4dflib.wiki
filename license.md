@@ -2,7 +2,7 @@
 <h2>1. License</h2>
 
 Distributed under the LGPL License (http://www.gnu.org/licenses/lgpl-3.0.en.html)
-Please see license.txt for details.
+Please see [license.txt](../blob/master/license.txt) for details.
 
     4DFLib is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as
