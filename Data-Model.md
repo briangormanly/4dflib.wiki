@@ -16,21 +16,21 @@ There are 9 properties that children of CommonState will inherit:
     public long tid;    // tenant id
 ```
 Here is a bit more detail on each:
-**rid: Row ID** -> This is the classic auto-incrementing primary key for the row, it is actually not necessary, as the combination of id and other fields above is still a unique composite key. But I think for the sake of discussion here it is worth using the rid.
+** rid: Row ID ** -> This is the classic auto-incrementing primary key for the row, it is actually not necessary, as the combination of id and other fields above is still a unique composite key. But I think for the sake of discussion here it is worth using the rid.
 
-**id: ID** -> This is the actual numerical identifier for the entity, this is what will be used as a foreign key to represent the entity and will be the same in every row related to the same entity (the rid will be unique). Having rid and id fields in every table will likely prove to a be a huge advantage when you are migrating data from one system to another and want to maintain original id/key values for your data.
+** id: ID ** -> This is the actual numerical identifier for the entity, this is what will be used as a foreign key to represent the entity and will be the same in every row related to the same entity (the rid will be unique). Having rid and id fields in every table will likely prove to a be a huge advantage when you are migrating data from one system to another and want to maintain original id/key values for your data.
 
-**cf: Current Flag** -> a Boolean value that makes separating historical and current data easier in queries. A value of 1 is current, 0 or null is not. It is not actually necessary, the same information could be gathered by looking to see if the ared is null for current or has a valid date for historical, but I believe there is real value in having it, especially when you consider the ease of querying the data.
+** cf: Current Flag ** -> a Boolean value that makes separating historical and current data easier in queries. A value of 1 is current, 0 or null is not. It is not actually necessary, the same information could be gathered by looking to see if the ared is null for current or has a valid date for historical, but I believe there is real value in having it, especially when you consider the ease of querying the data.
 
-**df: Deleted Flag** -> this is how you can remove mistakes and bad data from showing up in future queries.
+** df: Deleted Flag ** -> this is how you can remove mistakes and bad data from showing up in future queries.
 
-**arsd: Active Record Start Date** -> Timestamp representing the time in milliseconds that the record was inserted into the table, this marks the start of the “active lifespan” or window of time in which this row is considered the current row for the entity.
+** arsd: Active Record Start Date ** -> Timestamp representing the time in milliseconds that the record was inserted into the table, this marks the start of the “active lifespan” or window of time in which this row is considered the current row for the entity.
 
-**ared: Active Record End Date** -> Timestamp representing the time in milliseconds that the record was superseded by another row and entered “historical” status. If this value is null the row is still the current row for the entity.
+** ared: Active Record End Date ** -> Timestamp representing the time in milliseconds that the record was superseded by another row and entered “historical” status. If this value is null the row is still the current row for the entity.
 
-**euid: Edit User ID** -> Foreign key to the user that inserted this row
+** euid: Edit User ID ** -> Foreign key to the user that inserted this row
 
-**esid: Edit System ID** -> Foreign key to the system (there is a lookup table with more information on the system) that the edit user was using when they made the insert of the row. This value might represent a primary application interface for the datastore, or maybe a data-load or batch-load process.
+** esid: Edit System ID ** -> Foreign key to the system (there is a lookup table with more information on the system) that the edit user was using when they made the insert of the row. This value might represent a primary application interface for the datastore, or maybe a data-load or batch-load process.
 
 **tid: Tenant ID** -> Allows 4DFLib to support multi-tenancy natively.  If your system does not have a multi-tenancy requirement, you can simply ignore this field and the overloaded methods we will discuss later in the Services to support saving and querying data by tenant.  
 
