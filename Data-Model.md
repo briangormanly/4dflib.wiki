@@ -91,8 +91,4 @@ Note that the Type Parameter S signifies the State associated with the Entity.  
 
     FdfEntity<User> user;
 
-Note that our User entity has a current state (the record with a cf=1 and df!=0) and List of history states.  Anytime you ask a 4DFLib API for full historical data (withHistory) you can expect to get back a 
-``FdfEntity<S extends CommonState> 
-where S is your state type.  If you do not need all the history you can use the API calls without (withHistory) and you will get back just 
-``<S extends CommonState> 
-or your class.  In our case we would simply get back a User object.  
+Note that our User entity has a current state (the record with a cf=1 and df!=0) and List of history states.  Anytime you ask a 4DFLib API for full historical data (withHistory) you can expect to get back a ``FdfEntity<S extends CommonState>`` where S is your state type.  If you do not need all the history you can use the API calls without (withHistory) and you will get back just ``<S extends CommonState>`` or your class.  In our case we would simply get back a User object.  
