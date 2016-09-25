@@ -72,8 +72,23 @@ Giving the following result set:
 
 There you have it, a quick and simple way to see how everything "was" at the time given. This is barely scratching the surface of course of the possibilities here and I am giving example SQL statements for illustration purposes only, as you will see in the next parts working our way up the layers, these queries are already available to all data Entities.
 
-
+The upcoming services section of the documentation will help describe how you query and save data within your application using the 4DFLib APIs.
 
 
 ## State:
 
+As me mentioned at the start of this page, CommonState's name has 2 significant parts, Common and State.  We have talked about how the first half, Common, describes the common properties to any 4DFLib model object.  Now we are going to explore what the second part of the name, State, means.
+
+We mentioned in the past that 4DFLib model classes persist all history automatically.  In order to do that you need to make the concept of the entity slightly more complex to account for changes in state over time.  The way 4DFLib accomplishes this is by using the concept of an entity that has states.  At the database level, you can think of a state as a single row with a unique rid, and an entity as a grouping of rows that all have the same id.
+
+To understand this better, let up take a look at [FdfEntity](../blob/master/src/main/java/com/fdflib/model/entity/FdfEntity.java).  As you see, an FdfEntity has the following properties:
+
+    public S current;
+    public List<S> history;
+    public long entityId = -1;
+
+Note that the Type Parameter S signifies the State associated with the Entity.  You must instantiate your Entity with a State as a type.  So for example if we were to create an entity for our User 4DFLib model object, it would look like the following:
+
+    FdfEntity<User> user;
+
+Note that our User entity has a current state (the record with a cf=1 and df!=0) and List of history states.  Anytime you ask a 4DFLib API for full historical data (withHistory) you can expect to get back a FdfEntity<S extends CommonState> where S is your state type.  If you do not need all the history you can use the API calls without (withHistory) and you will get back just <S extends CommonState> or your class.  In our case we would simply get back a User object.  
