@@ -42,6 +42,8 @@ In addition to these 9 inherited properties, 4DFLib will automatically create co
 
 ### User table example:
 Here is a simple example of how these properties are persisted in a normal database table.  We will use a 4DFLib model class called User to illustrate how it all works.  Note that we are working with SQL queries in the following examples only to show how the data is persisted by the library so you can see how everything works.  You will not need to write SQL queries in your application.
+
+In addition to the 9 properties inherited with CommonState, the User class has firstName, lastName and middleName properties.
   
 ![User Exapmle extending CommonState](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/CommonState-example-data.png)
 
