@@ -18,9 +18,9 @@ Copyright &copy; 2015-2016
 
 4DFLib currently works with HyperSQL (HSQLDB), PostgreSQL and MySQL, but many more are planned soon and you can easily 
 implement your own database see:
-    [CorePersistenceImpl](com.fdflib.persistence.impl.CorePersistenceImpl);
-    and example connections in the [database package.](com.fdflib.persistence.database) 
-    and dynamic queries builders in the [queries package.](com.fdflib.persistence.queries)
+    [CorePersistenceImpl](../blob/master/src/main/java/com/fdflib/persistence/impl/CorePersistenceImpl.java);
+    and example connections in the [database package.](../tree/master/src/main/java/com/fdflib/persistence/database) 
+    and dynamic queries builders in the [queries package.](../tree/master/src/main/java/com/fdflib/persistence/queries)
 
 `We welcome pull requests with new database implementations.  4DFLib can support connecting to both relational and NoSQL persistence.`
 
