@@ -5,7 +5,7 @@ bgormanly@gmail.com
 4dflib.com
 Copyright &copy; 2015-2016
 
-<h2>0. Introduction</h2>
+<h2>Introduction</h2>
 <h4>What is 4DFLib?</h4>
 * A lightweight Object Relational Mapping library, no XML or wiring, uses reflection to automatically manage persistence of your data model.  Just tell it where your model objects are and have them extend CommonState.
 * A framework that keeps track of all history for data. Data automatically persists accurately through time.  
@@ -23,9 +23,6 @@ implement your own database see:
 * and dynamic queries builders in the [queries package.](../tree/master/src/main/java/com/fdflib/persistence/queries)
 
 `We welcome pull requests with new database implementations.  4DFLib can support connecting to both relational and NoSQL persistence.`
-
-
-
 
 
 <h2>Additional Information</h2>
