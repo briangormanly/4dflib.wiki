@@ -38,32 +38,33 @@ Here is a bit more detail on each:
 <strong>tid: Tenant ID</strong> -> Allows 4DFLib to support multi-tenancy natively.  If your system does not have a multi-tenancy requirement, you can simply ignore this field and the overloaded methods we will discuss later in the Services to support saving and querying data by tenant.  
 
 ### User table example:
-Here is a simple example of how these properties are persisted in a normal database table.
+Here is a simple example of how these properties are persisted in a normal database table.  
 ![User Exapmle extending CommonState](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/CommonState-example-data.png)
 
-Note
+Here are some examples of how you would directly query the data in a 4DFLib database directly.  Note that 4DFLib manages it's own ORM layer and you can use / extend [FdfCommonServices](../blob/master/src/main/java/com/fdflib/service/impl/FdfCommonServices.java) to interact with data from your application, see [WhereStatement](../blob/master/src/main/java/com/fdflib/model/util/WhereStatement.java) for more details on building custom ORM interactions.
 
-If we wanted to query only current records:
-
-    select * from users where cf=1 and df=0; 
+If we wanted to query only current records in the first tenant (note all queries below assume the first tenant only):
+    
+    select * from users where cf=1 and df=0 and tid=1; 
     /* Note df=0 to ensure no deleted rows are returned */
+
 ![Result 1](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/example-1.png)
 
-And to get all the records for a particular user (in this case Donald Duck) throughout time we can query, this will show us all of the history for the Donald duck user
+And to get all the records for a particular user (in this case Donald Duck) throughout time we can query, this will show us all of the history for the Donald duck user in the first tenant
 
-    select * from users where id=4 and df=0;
+    select * from users where id=4 and df=0 and tid=1;
 
 ![Result 2](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/example-2.png)
 
 Now let us say that you want to see the state of all entities at a specific time, lets say that time is 03/21/2015 15:33:50.
 
-    select * from users where (‘2015-03-21 15:33:50’ between arsd and ared or (arsd < ‘2015-03-21 15:33:50’ and ared is null)) and df=0;
+    select * from users where (‘2015-03-21 15:33:50’ between arsd and ared or (arsd < ‘2015-03-21 15:33:50’ and ared is null)) and df=0 and tid=1;
 
 Giving the following result set:
 
 [https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/example-3.png](Result 3)
 
-There you have it, a quick and simple way to see how everything “was” at the time given. This is barely scratching the surface of course of the possibilities here and I am giving example SQL statements for illustration purposes only, as you will see in the next parts working our way up the layers, these queries are already available to all data Entities.
+There you have it, a quick and simple way to see how everything "was" at the time given. This is barely scratching the surface of course of the possibilities here and I am giving example SQL statements for illustration purposes only, as you will see in the next parts working our way up the layers, these queries are already available to all data Entities.
 
 
 
