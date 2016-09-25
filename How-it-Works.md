@@ -2,7 +2,7 @@
 
 4DFLib strives to be the rock-solid foundation for any size building.  You can use it for just as easily for a large scale application as you can for a simple webform.
 
-Here is a breakdown of how it all works:
+The following pages give you a quick overview of how everything comes together:
   * [[Data Model|data-model]]
   * [[Database Access Layer|database-access-layer]]
   * [[Service Layer|service-layer]]
