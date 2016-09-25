@@ -1,4 +1,3 @@
-# Welcome to the 4dflib wiki!
 <h1>4DFLib</h1>
 <h2>4DF (4th Dimensional Form) Library and ORM Tool</h2>
 Author: Brian Gormanly
