@@ -24,10 +24,7 @@ implement your own database see:
 
 `We welcome pull requests with new database implementations.  4DFLib can support connecting to both relational and NoSQL persistence.`
 
-<h2>2. Logging</h2>
 
-4DFLib using SLF4J for logging for Logging Facade.  You can plug in your
-desired logging framework at deployment time.
 
 
 
