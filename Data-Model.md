@@ -45,18 +45,19 @@ Note
 
 If we wanted to query only current records:
 
-select * from users where cf=1 and df=0; /* Note df=0 to ensure no deleted rows are returned */
+    select * from users where cf=1 and df=0; 
+    /* Note df=0 to ensure no deleted rows are returned */
 ![Result 1](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/example-1.png)
 
 And to get all the records for a particular user (in this case Donald Duck) throughout time we can query, this will show us all of the history for the Donald duck user
 
-select * from users where id=4 and df=0;
+    select * from users where id=4 and df=0;
 
 ![Result 2](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/example-2.png)
 
 Now let us say that you want to see the state of all entities at a specific time, lets say that time is 03/21/2015 15:33:50.
 
-select * from users where (‘2015-03-21 15:33:50’ between arsd and ared or (arsd < ‘2015-03-21 15:33:50’ and ared is null)) and df=0;
+    select * from users where (‘2015-03-21 15:33:50’ between arsd and ared or (arsd < ‘2015-03-21 15:33:50’ and ared is null)) and df=0;
 
 Giving the following result set:
 
