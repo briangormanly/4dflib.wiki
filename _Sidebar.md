@@ -1,6 +1,5 @@
 1. [[Home|home]]
 2. [[How It Works|how-it-works]]
-  * [[Persistence|persistence]]
   * [[Data Model|data-model]]
   * [[Database Access Layer|database-access-layer]]
   * [[Service Layer|service-layer]]
