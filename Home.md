@@ -30,8 +30,8 @@ implement your own database see:
 
 <h2>Additional Information</h2>
 
-For more information see the follow blog posts:
-    [http://www.dailydevshot.com/4df-4th-dimensional-form-normalize-your-data-with-time/](http://www.dailydevshot.com/4df-4th-dimensional-form-normalize-your-data-with-time/)
-    [http://www.dailydevshot.com/4df-4th-dimensional-form-building-a-relational-database-with-a-memory-longer-then-a-goldfish/](http://www.dailydevshot.com/4df-4th-dimensional-form-building-a-relational-database-with-a-memory-longer-then-a-goldfish/)
+For more information, and history of how this project evolved, see the follow blog posts:
+* [http://www.dailydevshot.com/4df-4th-dimensional-form-normalize-your-data-with-time/](http://www.dailydevshot.com/4df-4th-dimensional-form-normalize-your-data-with-time/)
+* [http://www.dailydevshot.com/4df-4th-dimensional-form-building-a-relational-database-with-a-memory-longer-then-a-goldfish/](http://www.dailydevshot.com/4df-4th-dimensional-form-building-a-relational-database-with-a-memory-longer-then-a-goldfish/)
 
 4DFLib Website: [http://4dflib.com](http://4dflib.com)
