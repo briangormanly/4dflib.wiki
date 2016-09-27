@@ -41,7 +41,9 @@ use getEntitiesByValuesForPassedFields to do queries by multiple fields in a Has
     }
 ````
 
-## save example
+
+
+### save example
 Saving an Onion:
 ````
     public Role save(Onion onion) {
