@@ -26,7 +26,7 @@ getEntitiesByValueForPassedField allows you to query by any property in your cla
     }
 ````
 
-### getOnionsByColorAndType()
+### getOnionsByColorAndName()
 use getEntitiesByValuesForPassedFields to do queries by multiple fields in a HashMap.
 ````
     public List<FdfEntity<Onion>> getOnionsByColorAndName(String color, String name) {
@@ -47,7 +47,7 @@ use getEntitiesByValuesForPassedFields to do queries by multiple fields in a Has
 Saving an Onion:
 ````
     public Role save(Onion onion) {
-        return this.save(role, Onion.class);
+        return this.save(onion, Onion.class);
     }
 ````
 
