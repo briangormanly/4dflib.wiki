@@ -6,7 +6,7 @@ Lets break up the name, because there are 2 functions served by CommonState:
 There are 9 properties that children of CommonState will inherit:
 ![CommonState Properties](https://github.com/briangormanly/4dflib/blob/master/src/main/resources/documentation/images/CommonState-properties.png)
 
-These 9 properties are persisted as fields in every database table that 4DFLib manages.  The library automatically creates and manages a table for each model class that extends CommonState and that is passed in the List<Class> to FdfServices.initializeFdfDataModel(List<Class> passedClasses) see: [FdfServices](../blob/master/src/main/java/com/fdflib/service/FdfServices.java) Classes that are added to the initialization array and extend CommonState will be referred to as "4DFLib model classes".
+These 9 properties are persisted as fields in every database table that 4DFLib manages.  The library automatically creates and manages a table for each model class that is passed in the List<Class> to FdfServices.initializeFdfDataModel(List<Class> passedClasses).  These model class must extend CommonState and have a default constructor see: [FdfServices](../blob/master/src/main/java/com/fdflib/service/FdfServices.java) Classes that are added to the initialization array and extend CommonState with a default constructor will be referred to as "4DFLib model classes".
 
 Here is a bit more detail on each and what it's purpose is:
 ```
